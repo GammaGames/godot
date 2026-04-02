@@ -391,7 +391,9 @@ void EditorAutoloadSettings::init_autoloads() {
 			info.node = nullptr;
 		}
 	}
+}
 
+void EditorAutoloadSettings:add_autoloads() {
 	for (const AutoloadInfo &info : autoload_cache) {
 		if (info.node && info.in_editor) {
 			// It's important to add the node without deferring because code in plugins or tool scripts

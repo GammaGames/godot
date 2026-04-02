@@ -353,13 +353,16 @@ void EditorFileSystem::_first_scan_filesystem() {
 	// Now that all the global class names should be loaded, create autoloads and plugins.
 	// This is done after loading the global class names because autoloads and plugins can use
 	// global class names.
-	ep.step(TTR("Creating autoload scripts..."), 3, true);
+	ep.step(TTR("Initializing autoload scripts..."), 3, true);
 	ProjectSettingsEditor::get_singleton()->init_autoloads();
 
 	ep.step(TTR("Initializing plugins..."), 4, true);
 	EditorNode::get_singleton()->init_plugins();
 
-	ep.step(TTR("Starting file scan..."), 5, true);
+	ep.step(TTR("Adding autoload scripts..."), 5, true);
+	ProjectSettingsEditor::get_singleton()->add_autoloads();
+
+	ep.step(TTR("Starting file scan..."), 6, true);
 }
 
 void EditorFileSystem::_first_scan_process_scripts(const ScannedDirectory *p_scan_dir, List<String> &p_gdextension_extensions, HashSet<String> &p_existing_class_names, HashSet<String> &p_extensions) {
